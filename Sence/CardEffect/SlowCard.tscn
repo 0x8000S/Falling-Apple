@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://b8m5b8iow1u6h"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_ao71t"]
+[ext_resource type="Texture2D" uid="uid://dq7lk8v8lew4t" path="res://Assets/Card/Slow.png" id="2_8lfiq"]
+
+[node name="SlowCard" instance=ExtResource("1_ao71t")]
+tooltip_text = "嘉豪说你别急。"
+Effect = 1
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_8lfiq")
+
+[node name="Title" parent="." index="1"]
+text = "嘉豪出没"
+
+[node name="Context" parent="." index="2"]
+offset_left = -2.0
+offset_right = 142.0
+offset_bottom = 157.0
+text = "苹果下落速度减缓
+注意时间并没有停止"

@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cy7hds02c20rc"]
+
+[ext_resource type="Script" uid="uid://pvak5cdve7lx" path="res://Code/Component/BuffManarger.gd" id="1_336fv"]
+[ext_resource type="PackedScene" uid="uid://smd2qomqbpjf" path="res://Sence/Component/BuffSlot.tscn" id="2_htw5x"]
+
+[node name="BuffManarger" type="Node"]
+process_mode = 1
+script = ExtResource("1_336fv")
+BuffSlots = ExtResource("2_htw5x")
+
+[node name="Lines" type="VBoxContainer" parent="."]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -59.0
+offset_top = 5.0
+offset_right = -27.0
+offset_bottom = 37.0
+grow_horizontal = 0
+theme_override_constants/separation = 84
+alignment = 1

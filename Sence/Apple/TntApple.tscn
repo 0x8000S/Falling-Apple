@@ -1,0 +1,40 @@
+[gd_scene load_steps=6 format=3 uid="uid://3pjn8og7a0mb"]
+
+[ext_resource type="PackedScene" uid="uid://ch6ox5ubwpphm" path="res://Sence/Apple/FallApple.tscn" id="1_2qnnu"]
+[ext_resource type="Script" uid="uid://c3yh6kuatsdoo" path="res://Code/Apple/TntApple.gd" id="2_m2en2"]
+[ext_resource type="Texture2D" uid="uid://b0nwfbcbl7dyy" path="res://Assets/Apple/Tnt.png" id="3_mhbfr"]
+
+[sub_resource type="Curve" id="Curve_2h0v4"]
+_data = [Vector2(0.002016127, 0.10054958), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Gradient" id="Gradient_6dumd"]
+colors = PackedColorArray(0.93146056, 0.9314606, 0.9314605, 1, 0.10073932, 0.10073929, 0.10073931, 1)
+
+[node name="FallApple" instance=ExtResource("1_2qnnu")]
+scale = Vector2(3.5, 3.5)
+script = ExtResource("2_m2en2")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_mhbfr")
+
+[node name="Flash" type="Sprite2D" parent="." index="1"]
+visible = false
+self_modulate = Color(18.892157, 18.892157, 18.892157, 1)
+position = Vector2(0, -2)
+texture = ExtResource("3_mhbfr")
+
+[node name="FlashAni" type="CPUParticles2D" parent="." index="6"]
+position = Vector2(0, -10)
+amount = 10
+lifetime = 5.0
+particle_flag_align_y = true
+gravity = Vector2(0, -100)
+tangential_accel_min = -100.0
+tangential_accel_max = 100.0
+scale_amount_max = 8.3
+scale_amount_curve = SubResource("Curve_2h0v4")
+split_scale = true
+scale_curve_x = null
+scale_curve_y = null
+color_ramp = SubResource("Gradient_6dumd")

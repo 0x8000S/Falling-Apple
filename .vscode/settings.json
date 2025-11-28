@@ -1,0 +1,10 @@
+{
+    "godotTools.editorPath.godot4": "d:\\Games\\Godot\\Godot_v4.5-stable_win64.exe",
+    "codeLineCounter.includeDirs": [
+        "Code"
+    ],
+    "codeLineCounter.excludePatterns": [
+        "**/node_modules/**",
+        "**/.git/**"
+    ]
+}

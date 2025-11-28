@@ -1,0 +1,15 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://b8x5rg21y1d1y"]
+
+[ext_resource type="Texture2D" uid="uid://b6g3ia55c2w5a" path="res://Assets/UI/widgets.png" id="1_kstuf"]
+
+[resource]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("1_kstuf")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 86, 200, 20)

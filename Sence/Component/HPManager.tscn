@@ -1,0 +1,10 @@
+[gd_scene load_steps=2 format=3 uid="uid://cs2ps1fx7h61n"]
+
+[ext_resource type="Script" uid="uid://swuv48l75mn6" path="res://Code/Component/HPManager.gd" id="1_tjmfj"]
+
+[node name="HPManager" type="Node2D"]
+script = ExtResource("1_tjmfj")
+
+[node name="SetA" type="Node" parent="."]
+
+[node name="DelA" type="Node" parent="."]

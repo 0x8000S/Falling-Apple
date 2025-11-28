@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://dvulmxy5g10d5"]
+
+[ext_resource type="Texture2D" uid="uid://dkrb4vqo3gku3" path="res://Assets/UI/icons.png" id="1_gbsnt"]
+
+[node name="Heath" type="Sprite2D"]
+scale = Vector2(4, 4)
+texture = ExtResource("1_gbsnt")
+region_enabled = true
+region_rect = Rect2(53, 1, 7, 7)

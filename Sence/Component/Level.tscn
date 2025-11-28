@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://dht353ninqmry"]
+
+[ext_resource type="Texture2D" uid="uid://dkrb4vqo3gku3" path="res://Assets/UI/icons.png" id="1_fdf5t"]
+[ext_resource type="Script" uid="uid://de4oxkm80nu76" path="res://Code/Component/level.gd" id="2_ekatm"]
+[ext_resource type="AudioStream" uid="uid://bqewkyd7242f8" path="res://Sound/LevelUp.mp3" id="3_rd2mm"]
+[ext_resource type="FontFile" uid="uid://n78a6vh3t4cv" path="res://Font/Piexl.ttf" id="4_tcjro"]
+
+[node name="Bar" type="Sprite2D"]
+scale = Vector2(4, 4)
+texture = ExtResource("1_fdf5t")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 64, 182, 5)
+script = ExtResource("2_ekatm")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("1_fdf5t")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 69, 182, 5)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_rd2mm")
+
+[node name="L" type="Label" parent="."]
+offset_left = 182.25
+offset_right = 256.25
+offset_bottom = 23.0
+scale = Vector2(0.25, 0.25)
+theme_override_fonts/font = ExtResource("4_tcjro")
+theme_override_font_sizes/font_size = 16
+text = "Level:0"

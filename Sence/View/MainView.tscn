@@ -1,0 +1,113 @@
+[gd_scene load_steps=11 format=3 uid="uid://e7pmq358sxht"]
+
+[ext_resource type="PackedScene" uid="uid://da6bd3hq0jegq" path="res://Sence/Apple/AppleGenerator.tscn" id="1_2rve4"]
+[ext_resource type="PackedScene" uid="uid://bfwj71233xr0p" path="res://Sence/Player/Player.tscn" id="3_ud82p"]
+[ext_resource type="PackedScene" uid="uid://cs2ps1fx7h61n" path="res://Sence/Component/HPManager.tscn" id="4_wffud"]
+[ext_resource type="PackedScene" uid="uid://dht353ninqmry" path="res://Sence/Component/Level.tscn" id="5_al7th"]
+[ext_resource type="Texture2D" uid="uid://5sdvdijx3g60" path="res://Assets/UI/向右箭头.svg" id="6_4r6ym"]
+[ext_resource type="PackedScene" uid="uid://dtd5y48p01jvg" path="res://Sence/Component/GameManager.tscn" id="6_l8h71"]
+[ext_resource type="PackedScene" uid="uid://cgi1jjvijwa6j" path="res://Sence/Component/HoneySystem.tscn" id="7_8jrmy"]
+[ext_resource type="Texture2D" uid="uid://dijjhsa5fmoy3" path="res://Assets/UI/ShopIcon.png" id="8_ab5rv"]
+[ext_resource type="PackedScene" uid="uid://b8kjfecgqu3yn" path="res://Sence/Component/Shop.tscn" id="8_cttu0"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_4r6ym"]
+font_size = 26
+shadow_color = Color(0, 0, 0, 1)
+shadow_offset = Vector2(2, 2)
+
+[node name="MainView" type="Node2D"]
+
+[node name="HoneySystem" parent="." node_paths=PackedStringArray("CountText", "AG") instance=ExtResource("7_8jrmy")]
+CountText = NodePath("../UIView/HoneyCountText")
+AG = NodePath("../AppleGenerator")
+
+[node name="AppleGenerator" parent="." node_paths=PackedStringArray("HP", "Lev", "GM") instance=ExtResource("1_2rve4")]
+AppleDict = Dictionary[int, int]({
+0: 95,
+1: 5,
+2: 40
+})
+HP = NodePath("../HPManager")
+Lev = NodePath("../Level")
+GM = NodePath("../GameManager")
+
+[node name="Player" parent="." instance=ExtResource("3_ud82p")]
+position = Vector2(567, 616)
+motion_mode = 1
+
+[node name="HPManager" parent="." instance=ExtResource("4_wffud")]
+HP = 10
+
+[node name="Level" parent="." instance=ExtResource("5_al7th")]
+position = Vector2(6, 80)
+
+[node name="UIView" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Shop" parent="UIView" node_paths=PackedStringArray("GM", "ShopButton") instance=ExtResource("8_cttu0")]
+custom_minimum_size = Vector2(1152, 720)
+layout_mode = 1
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 1152.0
+offset_bottom = 720.0
+grow_horizontal = 1
+grow_vertical = 1
+size_flags_horizontal = 3
+size_flags_vertical = 3
+GM = NodePath("../../GameManager")
+ShopButton = NodePath("../ShopIconButton")
+
+[node name="ShopIconButton" type="TextureButton" parent="UIView"]
+layout_mode = 0
+offset_top = 220.0
+offset_right = 40.0
+offset_bottom = 260.0
+texture_normal = ExtResource("8_ab5rv")
+texture_pressed = ExtResource("8_ab5rv")
+texture_hover = ExtResource("8_ab5rv")
+texture_disabled = ExtResource("8_ab5rv")
+texture_focused = ExtResource("8_ab5rv")
+stretch_mode = 0
+
+[node name="HoneyCountText" type="Label" parent="UIView"]
+layout_mode = 0
+offset_top = 164.0
+offset_right = 182.0
+offset_bottom = 197.0
+theme_type_variation = &"HeaderMedium"
+text = "蜂蜜收集: 0/10"
+
+[node name="GameManager" parent="." node_paths=PackedStringArray("AG", "p", "HPM") instance=ExtResource("6_l8h71")]
+AG = NodePath("../AppleGenerator")
+p = NodePath("../Player")
+HPM = NodePath("../HPManager")
+
+[node name="Touch" type="Node2D" parent="."]
+
+[node name="R" type="TouchScreenButton" parent="Touch"]
+position = Vector2(953, 450)
+texture_normal = ExtResource("6_4r6ym")
+action = "MoveRight"
+
+[node name="L" type="TouchScreenButton" parent="Touch"]
+position = Vector2(242, 450)
+scale = Vector2(-1, 1)
+texture_normal = ExtResource("6_4r6ym")
+action = "MoveLeft"
+
+[node name="Label" type="Label" parent="."]
+offset_left = 11.0
+offset_top = 104.0
+offset_right = 431.0
+offset_bottom = 139.0
+text = "技术测试预览版——不代表最终品质"
+label_settings = SubResource("LabelSettings_4r6ym")
+
+[connection signal="LevelUp" from="Level" to="GameManager" method="_on_level_level_up"]

@@ -1,0 +1,18 @@
+[gd_scene load_steps=3 format=3 uid="uid://bk4x6je0x5eid"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_vtxn0"]
+[ext_resource type="Texture2D" uid="uid://bsss7xfpfijva" path="res://Assets/Card/Width.png" id="2_xql6y"]
+
+[node name="WidthCard" instance=ExtResource("1_vtxn0")]
+tooltip_text = "高度不变，矮人认证！"
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_xql6y")
+
+[node name="Title" parent="." index="1"]
+text = "矮人科技"
+
+[node name="Context" parent="." index="2"]
+offset_left = 22.0
+offset_right = 123.0
+text = "变宽,但不变高"

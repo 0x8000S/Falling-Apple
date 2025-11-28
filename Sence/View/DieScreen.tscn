@@ -1,0 +1,92 @@
+[gd_scene load_steps=6 format=3 uid="uid://bpp0872w72y3i"]
+
+[ext_resource type="Script" uid="uid://bfgav052yxpqe" path="res://Code/View/DieScreen.gd" id="1_1r1sm"]
+[ext_resource type="PackedScene" uid="uid://b6vmll78q5tf1" path="res://Sence/Component/ButtonClickSound.tscn" id="2_20qso"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_khc43"]
+bg_color = Color(0.30397037, 0.30397037, 0.30397043, 0.8627451)
+
+[sub_resource type="LabelSettings" id="LabelSettings_o4fyk"]
+font_size = 48
+
+[sub_resource type="LabelSettings" id="LabelSettings_66ojk"]
+font_size = 31
+
+[node name="DieScreen" type="Panel"]
+process_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_styles/panel = SubResource("StyleBoxFlat_khc43")
+script = ExtResource("1_1r1sm")
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_top = 77.0
+offset_right = 20.0
+offset_bottom = 100.0
+grow_horizontal = 2
+text = "你死了！"
+label_settings = SubResource("LabelSettings_o4fyk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Score" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -69.0
+offset_top = -60.0
+offset_right = 24.0
+offset_bottom = -18.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "分数："
+label_settings = SubResource("LabelSettings_66ojk")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = 143.0
+offset_right = 13.0
+offset_bottom = 225.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 32
+
+[node name="Rest" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "                                         重生                                         "
+
+[node name="ClickSound" parent="VBoxContainer/Rest" instance=ExtResource("2_20qso")]
+
+[node name="Quit" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "                                         退出                                          "
+
+[node name="ClickSound" parent="VBoxContainer/Quit" instance=ExtResource("2_20qso")]
+
+[connection signal="pressed" from="VBoxContainer/Rest" to="." method="_on_rest_pressed"]
+[connection signal="pressed" from="VBoxContainer/Quit" to="." method="_on_quit_pressed"]

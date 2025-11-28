@@ -1,0 +1,87 @@
+[gd_scene load_steps=9 format=3 uid="uid://db8jpuhqj4unu"]
+
+[ext_resource type="Texture2D" uid="uid://c8ykabo0wvh4n" path="res://Themes/stone.png" id="1_5ruf5"]
+[ext_resource type="Script" uid="uid://m1lxqy0qifys" path="res://Code/Component/BaseCard.gd" id="1_t62h1"]
+[ext_resource type="PackedScene" uid="uid://b6vmll78q5tf1" path="res://Sence/Component/ButtonClickSound.tscn" id="3_1b271"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_1b271"]
+texture = ExtResource("1_5ruf5")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_5ruf5"]
+texture = ExtResource("1_5ruf5")
+modulate_color = Color(0.28045446, 0.3447414, 0.6526318, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u11xr"]
+texture = ExtResource("1_5ruf5")
+modulate_color = Color(0.5170056, 0.71426594, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fujfn"]
+texture = ExtResource("1_5ruf5")
+modulate_color = Color(0.5176471, 0.7137255, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_m0pub"]
+texture = ExtResource("1_5ruf5")
+modulate_color = Color(0.50877416, 0.8102544, 1, 1)
+
+[node name="BaseCard" type="Button"]
+process_mode = 3
+custom_minimum_size = Vector2(140, 200)
+offset_right = 140.0
+offset_bottom = 200.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_1b271")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_5ruf5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_u11xr")
+theme_override_styles/disabled = SubResource("StyleBoxTexture_fujfn")
+theme_override_styles/focus = SubResource("StyleBoxTexture_m0pub")
+script = ExtResource("1_t62h1")
+
+[node name="Icon" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -41.0
+offset_top = 4.0
+offset_right = 39.0
+offset_bottom = 84.0
+grow_horizontal = 2
+
+[node name="Title" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 14
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -8.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Tile"
+horizontal_alignment = 1
+
+[node name="Context" type="Label" parent="."]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 120.0
+offset_right = 95.0
+offset_bottom = 143.0
+text = "Context"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ClickSound" parent="." instance=ExtResource("3_1b271")]
+
+[node name="Cost" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -23.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://520cs3y3vlel"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_n2v0k"]
+[ext_resource type="Texture2D" uid="uid://wf6oo3evkm0j" path="res://Assets/Card/GoldenAppleTrust.png" id="2_3ymya"]
+
+[node name="GoldenAppleTrust" instance=ExtResource("1_n2v0k")]
+tooltip_text = "不错的交易，不是吗？"
+Effect = 5
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_3ymya")
+
+[node name="Title" parent="." index="1"]
+text = "金苹果信托"
+
+[node name="Context" parent="." index="2"]
+offset_left = -8.0
+offset_right = 152.0
+offset_bottom = 177.0
+text = "十颗苹果
+换一颗金苹果
+持续25s"

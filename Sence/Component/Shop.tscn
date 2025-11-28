@@ -1,0 +1,223 @@
+[gd_scene load_steps=11 format=3 uid="uid://b8kjfecgqu3yn"]
+
+[ext_resource type="Script" uid="uid://ywwxyt726fsa" path="res://Code/Component/Shop.gd" id="1_1i6ud"]
+[ext_resource type="PackedScene" uid="uid://crcdki0abrcfe" path="res://Sence/CardEffect/SlimeShoesCard.tscn" id="1_5psd0"]
+[ext_resource type="Texture2D" uid="uid://eprjsnqdcdav" path="res://Assets/UI/HoneyBottle.png" id="1_xqpff"]
+[ext_resource type="PackedScene" uid="uid://520cs3y3vlel" path="res://Sence/CardEffect/GoldenAppleTrustCard.tscn" id="2_0odcu"]
+[ext_resource type="PackedScene" uid="uid://bk4x6je0x5eid" path="res://Sence/CardEffect/WidthCard.tscn" id="3_47qfh"]
+[ext_resource type="PackedScene" uid="uid://cs3hribwxgha1" path="res://Sence/CardEffect/GoldenAppleWeightCard.tscn" id="4_axf4q"]
+[ext_resource type="PackedScene" uid="uid://b8m5b8iow1u6h" path="res://Sence/CardEffect/SlowCard.tscn" id="5_w2ily"]
+[ext_resource type="PackedScene" uid="uid://yvw4s8e0buq8" path="res://Sence/CardEffect/SnowFieldTimeCard.tscn" id="8_axf4q"]
+[ext_resource type="PackedScene" uid="uid://duqrriayeg2ky" path="res://Sence/CardEffect/HealingCard.tscn" id="9_w2ily"]
+[ext_resource type="PackedScene" uid="uid://b6vmll78q5tf1" path="res://Sence/Component/ButtonClickSound.tscn" id="10_ec6mb"]
+
+[node name="Shop" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_1i6ud")
+
+[node name="RootWindow" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootMargin" type="MarginContainer" parent="RootWindow"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="RootHC" type="VBoxContainer" parent="RootWindow/RootMargin"]
+layout_mode = 2
+
+[node name="TitleVC" type="HBoxContainer" parent="RootWindow/RootMargin/RootHC"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="RootWindow/RootMargin/RootHC/TitleVC"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "蜂蜜商店"
+
+[node name="IconVC" type="HBoxContainer" parent="RootWindow/RootMargin/RootHC/TitleVC"]
+layout_mode = 2
+size_flags_horizontal = 10
+
+[node name="TextureRect" type="TextureRect" parent="RootWindow/RootMargin/RootHC/TitleVC/IconVC"]
+layout_mode = 2
+texture = ExtResource("1_xqpff")
+expand_mode = 2
+
+[node name="Count" type="Label" parent="RootWindow/RootMargin/RootHC/TitleVC/IconVC"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Close" type="Button" parent="RootWindow/RootMargin/RootHC/TitleVC/IconVC"]
+layout_mode = 2
+text = " X "
+
+[node name="ClickSound" parent="RootWindow/RootMargin/RootHC/TitleVC/IconVC/Close" instance=ExtResource("10_ec6mb")]
+
+[node name="CardItemsPanel" type="PanelContainer" parent="RootWindow/RootMargin/RootHC"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+
+[node name="CardMargin" type="MarginContainer" parent="RootWindow/RootMargin/RootHC/CardItemsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin"]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer"]
+layout_mode = 2
+text = "卡牌"
+
+[node name="ScrollContainer" type="ScrollContainer" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer"]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+vertical_scroll_mode = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer"]
+custom_minimum_size = Vector2(420, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="WidthCard" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("3_47qfh")]
+layout_mode = 2
+Cost = 2
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="GoldenAppleWeight" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("4_axf4q")]
+layout_mode = 2
+Cost = 4
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="SlowCard" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("5_w2ily")]
+layout_mode = 2
+Cost = 4
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="SlimeShoes Card" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("1_5psd0")]
+layout_mode = 2
+Cost = 8
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="GoldenAppleTrust" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("2_0odcu")]
+layout_mode = 2
+Cost = 12
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="SnowFieldTimeCard" parent="RootWindow/RootMargin/RootHC/CardItemsPanel/CardMargin/VBoxContainer/ScrollContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("8_axf4q")]
+layout_mode = 2
+Cost = 4
+State = 1
+ShopNode = NodePath("../../../../../../../../..")
+
+[node name="ItemsPanel" type="PanelContainer" parent="RootWindow/RootMargin/RootHC"]
+custom_minimum_size = Vector2(430, 0)
+layout_mode = 2
+
+[node name="CardMargin" type="MarginContainer" parent="RootWindow/RootMargin/RootHC/ItemsPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 2
+theme_override_constants/margin_top = 2
+theme_override_constants/margin_right = 2
+theme_override_constants/margin_bottom = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="RootWindow/RootMargin/RootHC/ItemsPanel/CardMargin"]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="RootWindow/RootMargin/RootHC/ItemsPanel/CardMargin/VBoxContainer"]
+layout_mode = 2
+text = "道具"
+
+[node name="HBoxContainer" type="HBoxContainer" parent="RootWindow/RootMargin/RootHC/ItemsPanel/CardMargin/VBoxContainer"]
+custom_minimum_size = Vector2(570, 0)
+layout_mode = 2
+
+[node name="Healing" parent="RootWindow/RootMargin/RootHC/ItemsPanel/CardMargin/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("9_w2ily")]
+layout_mode = 2
+ShopNode = NodePath("../../../../../../../..")
+
+[node name="GoldenAppleTrust" parent="RootWindow/RootMargin/RootHC/ItemsPanel/CardMargin/VBoxContainer/HBoxContainer" node_paths=PackedStringArray("ShopNode") instance=ExtResource("2_0odcu")]
+layout_mode = 2
+ShopNode = NodePath("../../../../../../../..")
+
+[node name="ErrorWindow" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -4.0
+offset_top = -4.0
+offset_right = 4.0
+offset_bottom = 4.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RootMargin" type="MarginContainer" parent="ErrorWindow"]
+layout_mode = 2
+theme_override_constants/margin_left = 4
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 4
+theme_override_constants/margin_bottom = 4
+
+[node name="RootVC" type="VBoxContainer" parent="ErrorWindow/RootMargin"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="ErrorWindow/RootMargin/RootVC"]
+layout_mode = 2
+theme_type_variation = &"HeaderLarge"
+text = "你没钱了！"
+
+[node name="Context" type="Label" parent="ErrorWindow/RootMargin/RootVC"]
+layout_mode = 2
+theme_type_variation = &"HeaderMedium"
+text = "你没有足够的蜂蜜去购买这个物品"
+
+[node name="ContextHC" type="HBoxContainer" parent="ErrorWindow/RootMargin/RootVC"]
+layout_mode = 2
+
+[node name="OK" type="Button" parent="ErrorWindow/RootMargin/RootVC/ContextHC"]
+layout_mode = 2
+size_flags_horizontal = 10
+text = "我知道了"
+
+[node name="ClickSound" parent="ErrorWindow/RootMargin/RootVC/ContextHC/OK" instance=ExtResource("10_ec6mb")]
+
+[connection signal="pressed" from="RootWindow/RootMargin/RootHC/TitleVC/IconVC/Close" to="." method="WhenCloseButtonPressed"]
+[connection signal="pressed" from="ErrorWindow/RootMargin/RootVC/ContextHC/OK" to="." method="WhenOkButtonPressed"]

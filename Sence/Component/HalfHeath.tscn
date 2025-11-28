@@ -1,0 +1,17 @@
+[gd_scene load_steps=3 format=3 uid="uid://nsw0tn6mok88"]
+
+[ext_resource type="Texture2D" uid="uid://dkrb4vqo3gku3" path="res://Assets/UI/icons.png" id="1_8oyfn"]
+
+[sub_resource type="GDScript" id="GDScript_8oyfn"]
+script/source = "extends Sprite2D
+
+@export var HPIconName:String
+"
+
+[node name="HalfHeath" type="Sprite2D"]
+scale = Vector2(4, 4)
+texture = ExtResource("1_8oyfn")
+region_enabled = true
+region_rect = Rect2(62, 1, 7, 7)
+script = SubResource("GDScript_8oyfn")
+HPIconName = "hl"

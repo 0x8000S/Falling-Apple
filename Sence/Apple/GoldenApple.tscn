@@ -1,0 +1,20 @@
+[gd_scene load_steps=5 format=3 uid="uid://bnlvsgkvecpw0"]
+
+[ext_resource type="PackedScene" uid="uid://ch6ox5ubwpphm" path="res://Sence/Apple/FallApple.tscn" id="1_xy0li"]
+[ext_resource type="Script" uid="uid://beu4jjjo2djdp" path="res://Code/Apple/GoldenApple.gd" id="2_3fild"]
+[ext_resource type="Texture2D" uid="uid://dcvnw0fmf8nnn" path="res://Assets/Apple/GoldenApple.png" id="3_vucrt"]
+
+[sub_resource type="Gradient" id="Gradient_32vf7"]
+colors = PackedColorArray(0.85882354, 0.63529414, 0.07450981, 1, 0.45882353, 0.15686275, 0.007843138, 1)
+
+[node name="GoldenApple" instance=ExtResource("1_xy0li")]
+script = ExtResource("2_3fild")
+
+[node name="Sprite2D" parent="." index="0"]
+texture = ExtResource("3_vucrt")
+
+[node name="CollisionShape2D" parent="." index="2"]
+visible = false
+
+[node name="CPUParticles2D" parent="." index="3"]
+color_ramp = SubResource("Gradient_32vf7")

@@ -1,0 +1,16 @@
+[gd_scene load_steps=3 format=3 uid="uid://da6bd3hq0jegq"]
+
+[ext_resource type="Script" uid="uid://cokjpisj5jrk3" path="res://Code/Component/AppleGenerator.gd" id="1_yjc58"]
+[ext_resource type="AudioStream" uid="uid://dorfqqbibk8gs" path="res://Sound/Hurt.ogg" id="4_q4jo0"]
+
+[node name="AppleGenerator" type="Node"]
+script = ExtResource("1_yjc58")
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
+
+[node name="Hurt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_q4jo0")
+volume_db = -10.0
+
+[connection signal="timeout" from="Timer" to="." method="AppleFull"]

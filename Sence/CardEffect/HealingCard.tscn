@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://duqrriayeg2ky"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_r1err"]
+[ext_resource type="Texture2D" uid="uid://vlbiwjvy426w" path="res://Assets/Item/Healing.png" id="2_oxqm5"]
+
+[node name="Healing" instance=ExtResource("1_r1err")]
+Cost = 6
+State = 2
+Effect = 6
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_oxqm5")
+
+[node name="Title" parent="." index="1"]
+text = "瞬间治疗"
+
+[node name="Context" parent="." index="2"]
+offset_left = 6.0
+offset_right = 134.0
+offset_bottom = 157.0
+text = "一个瞬间治疗药水
+回复2点血量"

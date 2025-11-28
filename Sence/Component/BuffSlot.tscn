@@ -1,0 +1,53 @@
+[gd_scene load_steps=7 format=3 uid="uid://smd2qomqbpjf"]
+
+[ext_resource type="Texture2D" uid="uid://bvn6noyvmcnfr" path="res://Assets/Card/GoldenAppleUP.png" id="1_mgk5l"]
+[ext_resource type="Script" uid="uid://bickrrm48t0w5" path="res://Code/Component/BuffSlot.gd" id="2_wa5hs"]
+[ext_resource type="Texture2D" uid="uid://c8ykabo0wvh4n" path="res://Themes/stone.png" id="3_oanbo"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_li2xi"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_cmxi7"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_li2xi"]
+texture = ExtResource("3_oanbo")
+
+[node name="BuffSlot" type="TextureRect"]
+custom_minimum_size = Vector2(32, 32)
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("1_mgk5l")
+script = ExtResource("2_wa5hs")
+
+[node name="EfName" type="Label" parent="."]
+custom_minimum_size = Vector2(79, 0)
+layout_mode = 0
+offset_left = -22.0
+offset_top = 41.0
+offset_right = 57.0
+offset_bottom = 64.0
+text = "141414"
+label_settings = SubResource("LabelSettings_li2xi")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="LeftTime" type="Label" parent="."]
+custom_minimum_size = Vector2(79, 0)
+layout_mode = 0
+offset_left = -22.0
+offset_top = 87.0
+offset_right = 57.0
+offset_bottom = 110.0
+text = "1145S"
+label_settings = SubResource("LabelSettings_cmxi7")
+horizontal_alignment = 1
+
+[node name="Panel" type="Panel" parent="."]
+z_index = -85
+z_as_relative = false
+layout_mode = 0
+offset_left = -22.0
+offset_top = 1.0
+offset_right = 57.0
+offset_bottom = 110.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_li2xi")

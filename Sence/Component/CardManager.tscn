@@ -1,0 +1,16 @@
+[gd_scene load_steps=8 format=3 uid="uid://rigk8h0v1c5l"]
+
+[ext_resource type="Script" uid="uid://ci1pgx73kgupn" path="res://Code/Component/CardManager.gd" id="1_4gsnk"]
+[ext_resource type="PackedScene" uid="uid://bk4x6je0x5eid" path="res://Sence/CardEffect/WidthCard.tscn" id="2_err8w"]
+[ext_resource type="PackedScene" uid="uid://b8m5b8iow1u6h" path="res://Sence/CardEffect/SlowCard.tscn" id="3_velll"]
+[ext_resource type="PackedScene" uid="uid://cs3hribwxgha1" path="res://Sence/CardEffect/GoldenAppleWeightCard.tscn" id="4_d8vha"]
+[ext_resource type="PackedScene" uid="uid://crcdki0abrcfe" path="res://Sence/CardEffect/SlimeShoesCard.tscn" id="5_2rid6"]
+[ext_resource type="PackedScene" uid="uid://yvw4s8e0buq8" path="res://Sence/CardEffect/SnowFieldTimeCard.tscn" id="6_io32e"]
+[ext_resource type="PackedScene" uid="uid://520cs3y3vlel" path="res://Sence/CardEffect/GoldenAppleTrustCard.tscn" id="7_bbx8i"]
+
+[node name="CardManager" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_4gsnk")
+Cards = Array[PackedScene]([ExtResource("2_err8w"), ExtResource("3_velll"), ExtResource("4_d8vha"), ExtResource("5_2rid6"), ExtResource("6_io32e"), ExtResource("7_bbx8i")])

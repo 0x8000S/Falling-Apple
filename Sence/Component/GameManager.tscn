@@ -1,0 +1,54 @@
+[gd_scene load_steps=9 format=3 uid="uid://dtd5y48p01jvg"]
+
+[ext_resource type="FontFile" uid="uid://n78a6vh3t4cv" path="res://Font/Piexl.ttf" id="1_yr28c"]
+[ext_resource type="Script" uid="uid://bbgvww8fs6ofm" path="res://Code/Component/GameManager.gd" id="1_yygqj"]
+[ext_resource type="AudioStream" uid="uid://cc0tfmymmcw8r" path="res://Sound/Double.ogg" id="3_xrfyv"]
+[ext_resource type="PackedScene" uid="uid://rigk8h0v1c5l" path="res://Sence/Component/CardManager.tscn" id="4_qv8dj"]
+[ext_resource type="PackedScene" uid="uid://cy7hds02c20rc" path="res://Sence/Component/BuffManarger.tscn" id="5_kapgg"]
+[ext_resource type="PackedScene" uid="uid://bo5odafnrjamp" path="res://Sence/Component/MessageManager.tscn" id="6_u01dc"]
+[ext_resource type="PackedScene" uid="uid://cnj5r2onch60u" path="res://Sence/Component/MessageBox.tscn" id="7_g1wpq"]
+[ext_resource type="PackedScene" uid="uid://bpp0872w72y3i" path="res://Sence/View/DieScreen.tscn" id="8_glu3u"]
+
+[node name="GameManager" type="Node"]
+process_mode = 3
+script = ExtResource("1_yygqj")
+
+[node name="Double" type="Label" parent="."]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -183.0
+offset_top = -73.0
+offset_right = 183.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(300, 75)
+theme_override_colors/font_color = Color(0.8509804, 0.7058824, 0.20392157, 1)
+theme_override_fonts/font = ExtResource("1_yr28c")
+theme_override_font_sizes/font_size = 150
+text = "Double!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="DoubleSound" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_xrfyv")
+
+[node name="BuffManarger" parent="." instance=ExtResource("5_kapgg")]
+
+[node name="MessageManager" parent="." instance=ExtResource("6_u01dc")]
+MessageBoxI = ExtResource("7_g1wpq")
+
+[node name="CardManager" parent="." node_paths=PackedStringArray("GM", "BF") instance=ExtResource("4_qv8dj")]
+offset_left = 270.0
+offset_top = 158.0
+offset_right = 270.0
+offset_bottom = 158.0
+GM = NodePath("..")
+BF = NodePath("../BuffManarger")
+
+[node name="DieScreen" parent="." instance=ExtResource("8_glu3u")]
+visible = false

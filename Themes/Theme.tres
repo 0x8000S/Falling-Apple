@@ -1,0 +1,111 @@
+[gd_resource type="Theme" load_steps=19 format=3 uid="uid://8rsd2qqaaluw"]
+
+[ext_resource type="FontFile" uid="uid://n78a6vh3t4cv" path="res://Font/Piexl.ttf" id="1_iuvqu"]
+[ext_resource type="Texture2D" uid="uid://b6g3ia55c2w5a" path="res://Assets/UI/widgets.png" id="2_1uobn"]
+[ext_resource type="StyleBox" uid="uid://b8x5rg21y1d1y" path="res://Themes/Button-Hover.tres" id="3_hk1ft"]
+[ext_resource type="StyleBox" uid="uid://baqnrlxes67e1" path="res://Themes/Button-Normal.tres" id="4_ssp2u"]
+[ext_resource type="Texture2D" uid="uid://dkrb4vqo3gku3" path="res://Assets/UI/icons.png" id="5_1uobn"]
+[ext_resource type="Texture2D" uid="uid://dswhep44qat23" path="res://Assets/UI/background.png" id="5_ssp2u"]
+[ext_resource type="Texture2D" uid="uid://cldj8rk6s0346" path="res://Assets/UI/stonecutter.png" id="7_dfvbb"]
+[ext_resource type="StyleBox" uid="uid://cm8r825a4de0x" path="res://Themes/SilderBar-BG.tres" id="8_dfvbb"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_dfvbb"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_1uobn")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 46, 200, 20)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iuvqu"]
+content_margin_left = 4.0
+content_margin_top = 4.0
+content_margin_right = 4.0
+content_margin_bottom = 4.0
+texture = ExtResource("2_1uobn")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 86, 200, 20)
+modulate_color = Color(0.69411767, 0.80784315, 1, 0.8862745)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1sym"]
+texture = ExtResource("5_ssp2u")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 248, 166)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_se8k2"]
+texture = ExtResource("5_ssp2u")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 248, 166)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hk1ft"]
+texture = ExtResource("5_1uobn")
+region_rect = Rect2(0, 64, 182, 5)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ssp2u"]
+texture = ExtResource("5_1uobn")
+region_rect = Rect2(0, 69, 182, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_se8k2"]
+atlas = ExtResource("7_dfvbb")
+region = Rect2(176, 0, 12, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qo2ux"]
+atlas = ExtResource("7_dfvbb")
+region = Rect2(188, 0, 12, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8owmm"]
+atlas = ExtResource("7_dfvbb")
+region = Rect2(176, 0, 12, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2y50u"]
+atlas = ExtResource("7_dfvbb")
+region = Rect2(118, 14, 14, 56)
+
+[resource]
+Button/colors/font_color = Color(0.875, 0.875, 0.875, 1)
+Button/colors/font_disabled_color = Color(0.875, 0.875, 0.875, 0.5)
+Button/colors/font_focus_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_color = Color(0.95, 0.95, 0.95, 1)
+Button/colors/font_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/font_outline_color = Color(0, 0, 0, 1)
+Button/colors/font_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_disabled_color = Color(1, 1, 1, 0.4)
+Button/colors/icon_focus_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_color = Color(1, 1, 1, 1)
+Button/colors/icon_hover_pressed_color = Color(1, 1, 1, 1)
+Button/colors/icon_normal_color = Color(1, 1, 1, 1)
+Button/colors/icon_pressed_color = Color(1, 1, 1, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/constants/h_separation = 4
+Button/constants/icon_max_width = 0
+Button/constants/outline_size = 0
+Button/font_sizes/font_size = 16
+Button/fonts/font = ExtResource("1_iuvqu")
+Button/styles/disabled = SubResource("StyleBoxTexture_dfvbb")
+Button/styles/focus = ExtResource("3_hk1ft")
+Button/styles/hover = ExtResource("3_hk1ft")
+Button/styles/normal = ExtResource("4_ssp2u")
+Button/styles/pressed = SubResource("StyleBoxTexture_iuvqu")
+Panel/styles/panel = SubResource("StyleBoxTexture_p1sym")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_se8k2")
+ProgressBar/styles/background = SubResource("StyleBoxTexture_hk1ft")
+ProgressBar/styles/fill = SubResource("StyleBoxTexture_ssp2u")
+VSlider/icons/grabber = SubResource("AtlasTexture_se8k2")
+VSlider/icons/grabber_disabled = SubResource("AtlasTexture_qo2ux")
+VSlider/icons/grabber_highlight = SubResource("AtlasTexture_8owmm")
+VSlider/icons/tick = SubResource("AtlasTexture_2y50u")
+VSlider/styles/grabber_area = ExtResource("8_dfvbb")
+VSlider/styles/grabber_area_highlight = ExtResource("8_dfvbb")

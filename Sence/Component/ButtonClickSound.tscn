@@ -1,0 +1,10 @@
+[gd_scene load_steps=3 format=3 uid="uid://b6vmll78q5tf1"]
+
+[ext_resource type="Script" uid="uid://c23wrp4xad5mr" path="res://Code/Component/ButtonClickSound.gd" id="1_78c8p"]
+[ext_resource type="AudioStream" uid="uid://b3r0fntevyd12" path="res://Sound/click.ogg" id="2_cfq0x"]
+
+[node name="ClickSound" type="Node"]
+script = ExtResource("1_78c8p")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_cfq0x")

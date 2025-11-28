@@ -1,0 +1,34 @@
+[gd_scene load_steps=4 format=3 uid="uid://cgi1jjvijwa6j"]
+
+[ext_resource type="Script" uid="uid://34w4w5wi5u7e" path="res://Code/Component/HoneySystem.gd" id="1_hg0lx"]
+[ext_resource type="Texture2D" uid="uid://eprjsnqdcdav" path="res://Assets/UI/HoneyBottle.png" id="2_gn73b"]
+[ext_resource type="AudioStream" uid="uid://w00vi505mce8" path="res://Sound/GetHomeySound.ogg" id="3_3jxbx"]
+
+[node name="HoneySystem" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 1152.0
+offset_bottom = 720.0
+size_flags_horizontal = 3
+size_flags_vertical = 3
+script = ExtResource("1_hg0lx")
+metadata/_edit_use_anchors_ = true
+
+[node name="TextureRect" type="TextureRect" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.4826389
+anchor_top = 0.4722222
+anchor_right = 0.5173611
+anchor_bottom = 0.5277778
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(20, 20)
+size_flags_horizontal = 3
+texture = ExtResource("2_gn73b")
+expand_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="GetIt" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("3_3jxbx")

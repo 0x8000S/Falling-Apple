@@ -1,0 +1,11 @@
+[gd_resource type="StyleBoxTexture" load_steps=2 format=3 uid="uid://cm8r825a4de0x"]
+
+[ext_resource type="Texture2D" uid="uid://cldj8rk6s0346" path="res://Assets/UI/stonecutter.png" id="1_v62uw"]
+
+[resource]
+texture = ExtResource("1_v62uw")
+texture_margin_left = 1.0
+texture_margin_top = 1.0
+texture_margin_right = 1.0
+texture_margin_bottom = 1.0
+region_rect = Rect2(118, 14, 14, 56)

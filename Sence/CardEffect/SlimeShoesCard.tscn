@@ -1,0 +1,20 @@
+[gd_scene load_steps=3 format=3 uid="uid://crcdki0abrcfe"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_1jpcy"]
+[ext_resource type="Texture2D" uid="uid://b74cxosbd10gi" path="res://Assets/Card/SlimeShoes.png" id="2_1wdgw"]
+
+[node name="SlimeShoes Card" instance=ExtResource("1_1jpcy")]
+Effect = 3
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_1wdgw")
+
+[node name="Title" parent="." index="1"]
+text = "史莱姆拖鞋"
+
+[node name="Context" parent="." index="2"]
+offset_left = -1.0
+offset_right = 143.0
+offset_bottom = 157.0
+text = "接下来的6次
+苹果掉出时会弹起来"

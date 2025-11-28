@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://bo5odafnrjamp"]
+
+[ext_resource type="Script" uid="uid://bqwcks2shd4wt" path="res://Code/Component/MessageManager.gd" id="1_q3lab"]
+[ext_resource type="AudioStream" uid="uid://dgtdipk56tb1e" path="res://Sound/SuccessfulHit.ogg" id="2_wifrd"]
+
+[node name="MessageManager" type="Node2D"]
+script = ExtResource("1_q3lab")
+
+[node name="Box" type="Node" parent="."]
+
+[node name="Tip" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("2_wifrd")
+
+[node name="Exit" type="Node" parent="."]

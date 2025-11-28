@@ -1,0 +1,21 @@
+[gd_scene load_steps=3 format=3 uid="uid://cs3hribwxgha1"]
+
+[ext_resource type="PackedScene" uid="uid://db8jpuhqj4unu" path="res://Sence/CardEffect/BaseCard.tscn" id="1_k2s43"]
+[ext_resource type="Texture2D" uid="uid://bvn6noyvmcnfr" path="res://Assets/Card/GoldenAppleUP.png" id="2_bvu71"]
+
+[node name="GoldenAppleWeight" instance=ExtResource("1_k2s43")]
+tooltip_text = "校长请你吃金的。"
+Effect = 2
+
+[node name="Icon" parent="." index="0"]
+texture = ExtResource("2_bvu71")
+
+[node name="Title" parent="." index="1"]
+text = "南山校长"
+
+[node name="Context" parent="." index="2"]
+offset_left = -9.0
+offset_right = 151.0
+offset_bottom = 169.0
+text = "增加金苹果的
+出现概率"
